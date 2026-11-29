@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { usePDF } from '../../context/PDFContext';
+import { PageNumberInput } from '../common/PageNumberInput';
 import {
   MousePointer,
   Hand,
@@ -469,7 +470,7 @@ export const Toolbar: React.FC = () => {
               </div>
 
               {/* Page Navigation */}
-              <div className="flex items-center gap-1 bg-slate-800/60 px-2 py-1 rounded-xl border border-slate-700/50 text-xs">
+              <div className="flex items-center gap-1 bg-slate-800/60 px-2 py-1 rounded-xl border border-slate-700/50 text-xs shrink-0">
                 {viewMode === 'dual' && (
                   <button
                     onClick={() => setDualActivePane(dualActivePane === 'left' ? 'right' : 'left')}
@@ -488,20 +489,15 @@ export const Toolbar: React.FC = () => {
                   <ChevronLeft className="w-4 h-4" />
                 </button>
 
-                <div className="flex items-center gap-1 font-mono text-[11px] text-slate-300">
-                  <input
-                    type="number"
-                    min={1}
-                    max={numPages}
-                    value={currentActivePage}
-                    onChange={(e) => {
-                      const val = parseInt(e.target.value);
-                      if (!isNaN(val)) setCurrentPage(val);
-                    }}
-                    className="w-8 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-center text-white focus:outline-hidden focus:border-blue-500"
+                <div className="flex items-center gap-1 font-mono text-[11px] text-slate-300 whitespace-nowrap shrink-0">
+                  <PageNumberInput
+                    page={currentActivePage}
+                    numPages={numPages}
+                    onChangePage={setCurrentPage}
+                    title="Jump to page"
                   />
                   <span className="text-slate-500">/</span>
-                  <span>{numPages}</span>
+                  <span className="tabular-nums">{numPages}</span>
                 </div>
 
                 <button
@@ -946,7 +942,7 @@ export const Toolbar: React.FC = () => {
                 setActiveSidebarTab('thumbnails');
                 setIsSidebarOpen(true);
               }}
-              className="text-white font-bold px-0.5 hover:text-blue-400 transition-colors cursor-pointer"
+              className="text-white font-bold px-1 hover:text-blue-400 transition-colors cursor-pointer whitespace-nowrap tabular-nums"
               title="Click to view Page Thumbnails"
             >
               {currentActivePage}<span className="text-slate-500 font-normal">/</span><span className="text-slate-400 font-normal">{numPages}</span>

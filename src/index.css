@@ -42,6 +42,17 @@
   scrollbar-width: none;
 }
 
+/* Hide native number input spin buttons so numeric inputs never clip or cover digits */
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
 /* Touch action classes */
 .touch-drawing {
   touch-action: none;

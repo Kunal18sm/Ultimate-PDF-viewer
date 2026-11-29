@@ -334,7 +334,7 @@ export const PageRenderer: React.FC<PageRendererProps> = React.memo(({
       </button>
 
       {/* Page Number Floating Indicator */}
-      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[11px] font-mono font-medium text-slate-400 select-none bg-slate-900/80 px-2.5 py-0.5 rounded-full border border-slate-800">
+      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap text-[11px] font-mono font-medium text-slate-400 select-none bg-slate-900/80 px-2.5 py-0.5 rounded-full border border-slate-800">
         Page {pageNumber}
       </div>
 

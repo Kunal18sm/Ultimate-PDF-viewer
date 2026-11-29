@@ -180,7 +180,7 @@ const PDFStudioApp: React.FC = () => {
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
-              <span className="font-semibold text-slate-200 select-none">
+              <span className="font-semibold text-slate-200 select-none whitespace-nowrap tabular-nums">
                 {activeDoc.currentPage} / {activeDoc.numPages}
               </span>
               <button

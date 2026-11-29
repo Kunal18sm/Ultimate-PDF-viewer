@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { usePDF } from '../../context/PDFContext';
 import { getOrLoadPdfDocument } from '../../utils/pdfDocumentManager';
 import { PageRenderer } from './PageRenderer';
+import { PageNumberInput } from '../common/PageNumberInput';
 import { 
   Layers, 
   Upload,
@@ -482,7 +483,7 @@ export const PDFViewer: React.FC = () => {
                       {/* Screen 1 Page Navigation */}
                       <div 
                         onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1 bg-slate-950/80 px-1.5 py-0.5 rounded-lg border border-slate-800 font-mono text-[10px] sm:text-[11px]"
+                        className="flex items-center gap-1 bg-slate-950/80 px-1.5 py-0.5 rounded-lg border border-slate-800 font-mono text-[10px] sm:text-[11px] shrink-0 whitespace-nowrap"
                       >
                         <button
                           onClick={() => setDualLeftPage(leftPage - 1)}
@@ -493,18 +494,14 @@ export const PDFViewer: React.FC = () => {
                           <ChevronLeft className="w-3.5 h-3.5" />
                         </button>
 
-                        <input
-                          type="number"
-                          min={1}
-                          max={numPages}
-                          value={leftPage}
-                          onChange={(e) => {
-                            const val = parseInt(e.target.value);
-                            if (!isNaN(val)) setDualLeftPage(val);
-                          }}
-                          className="w-7 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-center text-white focus:outline-hidden focus:border-blue-500"
+                        <PageNumberInput
+                          page={leftPage}
+                          numPages={numPages}
+                          onChangePage={setDualLeftPage}
+                          title="Enter page number for Screen 1"
+                          ariaLabel="Screen 1 page number"
                         />
-                        <span className="text-slate-500">/{numPages}</span>
+                        <span className="text-slate-500 tabular-nums">/{numPages}</span>
 
                         <button
                           onClick={() => setDualLeftPage(leftPage + 1)}
@@ -563,7 +560,7 @@ export const PDFViewer: React.FC = () => {
                       {/* Screen 2 Page Navigation */}
                       <div 
                         onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1 bg-slate-950/80 px-1.5 py-0.5 rounded-lg border border-slate-800 font-mono text-[10px] sm:text-[11px]"
+                        className="flex items-center gap-1 bg-slate-950/80 px-1.5 py-0.5 rounded-lg border border-slate-800 font-mono text-[10px] sm:text-[11px] shrink-0 whitespace-nowrap"
                       >
                         <button
                           onClick={() => setDualRightPage(rightPage - 1)}
@@ -574,18 +571,14 @@ export const PDFViewer: React.FC = () => {
                           <ChevronLeft className="w-3.5 h-3.5" />
                         </button>
 
-                        <input
-                          type="number"
-                          min={1}
-                          max={numPages}
-                          value={rightPage}
-                          onChange={(e) => {
-                            const val = parseInt(e.target.value);
-                            if (!isNaN(val)) setDualRightPage(val);
-                          }}
-                          className="w-7 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-center text-white focus:outline-hidden focus:border-blue-500"
+                        <PageNumberInput
+                          page={rightPage}
+                          numPages={numPages}
+                          onChangePage={setDualRightPage}
+                          title="Enter page number for Screen 2"
+                          ariaLabel="Screen 2 page number"
                         />
-                        <span className="text-slate-500">/{numPages}</span>
+                        <span className="text-slate-500 tabular-nums">/{numPages}</span>
 
                         <button
                           onClick={() => setDualRightPage(rightPage + 1)}

@@ -246,7 +246,7 @@ export const Sidebar: React.FC = () => {
           <span>PDF Code</span>
         </button>
 
-        <span className="font-mono text-slate-400">{activeDoc.currentPage} / {activeDoc.numPages}</span>
+        <span className="font-mono text-slate-400 whitespace-nowrap shrink-0 tabular-nums">{activeDoc.currentPage} / {activeDoc.numPages}</span>
       </div>
     </aside>
     </>
